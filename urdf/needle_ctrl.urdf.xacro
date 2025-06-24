@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="jhu">
+
+  <xacro:arg name="name" default="jhu"/>
+  <xacro:arg name="ndi_com_port" default="/dev/ttyUSB0"/>
+  <xacro:arg name="zaber_com_port" default="/dev/ttyUSB1"/>
+  
+  <!-- Import descriptions -->
+  <xacro:include filename="$(find aurora_description)/urdf/aurora.ros2_control.xacro" />
+  <xacro:include filename="$(find zaber_description)/urdf/zaber_macro.xacro"/>
+  <xacro:include filename="$(find zaber_description)/urdf/zaber.ros2_control.xacro"/>
+  
+
+  <xacro:ndi_sensor name="ndi" com_port="$(arg ndi_com_port)"/>
+  
+  <xacro:zaber_robot name="zaber"/> 
+  <xacro:zaber_ros2_control name="zaber" prefix="" com_port="$(arg zaber_com_port)"/>
+
+  <link name="world" />
+  <joint name="base_joint" type="fixed">
+    <parent link="world"/>
+    <child link="base_link" />
+  </joint>
+  
+</robot>

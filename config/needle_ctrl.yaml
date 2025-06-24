@@ -1,0 +1,91 @@
+controller_manager:
+  ros__parameters:
+  
+    update_rate: 20
+
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+    spacenav_controller:
+      type: needle_controllers/SpacenavTeleopController
+      
+    broyden_controller:
+      type: needle_controllers/BroydenController
+      
+    velocity_controller:
+      type: velocity_controllers/JointGroupVelocityController
+
+    position_controller:
+      type: position_controllers/JointGroupPositionController
+
+    ndi:
+      type: rigid_pose_broadcaster/RigidPoseBroadcaster
+        
+broyden_controller:
+  ros__parameters:
+
+    command_interface: velocity
+    joints:
+      - horizontal_joint
+      - insertion_joint
+      - vertical_joint
+      
+    target_frame: needle
+    target_interfaces:
+      - "needle/pose.position.x"
+      - "needle/pose.position.y"
+      - "needle/pose.position.z"
+      
+    reference_frame: zframe
+    reference_interfaces:
+      - "zframe/pose.position.x"
+      - "zframe/pose.position.y"
+      - "zframe/pose.position.z"
+      - "zframe/pose.orientation.x"
+      - "zframe/pose.orientation.y"
+      - "zframe/pose.orientation.z"
+      - "zframe/pose.orientation.w"
+
+spacenav_controller:
+  ros__parameters:
+    joints:
+      - horizontal_joint
+      - insertion_joint
+      - vertical_joint
+    robot_base_link: zframe
+    end_effector_link: needle
+    interface_name: velocity
+
+velocity_controller:
+  ros__parameters:
+    joints:
+      - insertion_joint
+      - horizontal_joint
+      - vertical_joint
+    interface_name: velocity
+
+position_controller:
+  ros__parameters:
+    joints:
+      - insertion_joint
+      - horizontal_joint
+      - vertical_joint
+
+    ndi:
+      type: rigid_pose_broadcaster/RigidPoseBroadcaster
+
+ndi:
+  ros__parameters:
+    state_publish_rate: 10
+    sensor_names:
+      - zframe
+      - handle
+      - template
+      - needle
+    sensor_ids:
+      - 01
+      - 02
+      - 03
+      - 04
+    world_frame: aurora
+
