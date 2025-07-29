@@ -1,7 +1,7 @@
 controller_manager:
   ros__parameters:
   
-    update_rate: 20
+    update_rate: 1
 
     joint_state_broadcaster:
       type: joint_state_broadcaster/JointStateBroadcaster
@@ -46,6 +46,13 @@ broyden_controller:
       - "zframe/pose.orientation.z"
       - "zframe/pose.orientation.w"
 
+joint_state_broadcaster:
+  ros__parameters:
+    joints:
+      - horizontal_joint
+      - insertion_joint
+      - vertical_joint
+
 spacenav_controller:
   ros__parameters:
     joints:
@@ -59,18 +66,17 @@ spacenav_controller:
 velocity_controller:
   ros__parameters:
     joints:
-      - insertion_joint
       - horizontal_joint
+      - insertion_joint
       - vertical_joint
     interface_name: velocity
 
 position_controller:
   ros__parameters:
     joints:
-      - insertion_joint
       - horizontal_joint
+      - insertion_joint
       - vertical_joint
-
     ndi:
       type: rigid_pose_broadcaster/RigidPoseBroadcaster
 
