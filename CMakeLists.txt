@@ -28,4 +28,9 @@ install(DIRECTORY launch config urdf
   DESTINATION share/${PROJECT_NAME}
   )
 
+install(
+  FILES scripts/move_entry.sh scripts/mode_switch.sh
+  PERMISSIONS OWNER_EXECUTE GROUP_EXECUTE OWNER_READ GROUP_READ
+  DESTINATION lib/${PROJECT_NAME})
+
 ament_package()
