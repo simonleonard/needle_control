@@ -1,7 +1,7 @@
 controller_manager:
   ros__parameters:
   
-    update_rate: 20
+    update_rate: 1
 
     joint_state_broadcaster:
       type: joint_state_broadcaster/JointStateBroadcaster
@@ -30,8 +30,8 @@ broyden_controller:
       - insertion_joint
       - vertical_joint
       
-    target_frame: needle
-    target_interfaces:
+    tracked_frame: needle
+    tracked_interfaces:
       - "needle/pose.position.x"
       - "needle/pose.position.y"
       - "needle/pose.position.z"
@@ -59,16 +59,16 @@ spacenav_controller:
 velocity_controller:
   ros__parameters:
     joints:
-      - insertion_joint
       - horizontal_joint
+      - insertion_joint
       - vertical_joint
     interface_name: velocity
 
 position_controller:
   ros__parameters:
     joints:
-      - insertion_joint
       - horizontal_joint
+      - insertion_joint
       - vertical_joint
 
     ndi:

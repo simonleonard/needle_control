@@ -87,8 +87,8 @@ def generate_launch_description():
     declared_arguments.append(
         DeclareLaunchArgument(
             "controller_spawner_timeout",
-            default_value="30",
-            description="Timeout used when spawning controllers.",
+            default_value="60",
+            description="Timeout used when spawning controllers. Give time to home.",
         )
     )
     declared_arguments.append(
@@ -172,6 +172,14 @@ def generate_launch_description():
         output="both",
         parameters=[robot_description],
     )
+
+    tf2_ndi = Node(
+        package="tf2_ndi",
+        executable="tf2_broadcaster",
+        output="both",
+        parameters=[ {"reference_frame": "zframe"} ]
+    )
+    
     rviz_node = Node(
         package="rviz2",
         executable="rviz2",
@@ -197,10 +205,10 @@ def generate_launch_description():
 
     controllers_active = [
         "joint_state_broadcaster",
-        "broyden_controller",
+        "position_controller",
         "ndi"
     ]
-    controllers_inactive = ["position_controller", "spacenav_controller", "velocity_controller"]
+    controllers_inactive = ["broyden_controller", "spacenav_controller", "velocity_controller"]
 
     controller_spawners = [controller_spawner(controllers_active)] + [
         controller_spawner(controllers_inactive, active=False)
@@ -210,6 +218,7 @@ def generate_launch_description():
         control_node,        
         robot_state_publisher_node,
         #rviz_node,
+        tf2_ndi,
     ] + controller_spawners
 
     return LaunchDescription(declared_arguments + nodes_to_start)
