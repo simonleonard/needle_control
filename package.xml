@@ -13,6 +13,8 @@
   <depend>aurora_description</depend>
   <depend>broyden_needle_controller</depend>
   <depend>spacenav_teleop_needle_controller</depend>
+  <depend>rclcpp</depend>
+  <depend>moveit_msgs</depend>
 
   <test_depend>ament_lint_auto</test_depend>
   <test_depend>ament_lint_common</test_depend>

@@ -256,7 +256,7 @@ def generate_launch_description():
         "joint_state_broadcaster",
         #"broyden_controller",
         "position_controller",
-        "ndi"
+        #"ndi"
     ]
     controllers_inactive = ["broyden_controller", "spacenav_controller", "velocity_controller"]
 
@@ -271,12 +271,39 @@ def generate_launch_description():
 	output="screen",
         parameters=[robot_description]
     )
+
+    world_pose_node = Node(
+        package='smart_template_cpp',
+        executable='world_pose_listener',
+        name='world_pose_listener',
+        output='screen',
+    )
+
+    ndi_broadcaster = Node(
+        package='tf2_ndi',
+        executable='tf2_broadcaster',
+        name='tf2_broadcaster',
+        output='screen',
+        parameters=[{"reference_frame": "zframe"}]
+    )
+    
+    ndi_publisher = Node(
+        package='tf2_ndi',
+        executable='point_publisher',
+        name='point_publisher',
+        output='screen',
+        parameters=[{"reference_frame": "zframe"},
+                    {"tracked_frame": "needle"}]
+    )
     
     nodes_to_start = [
         control_node,        
         robot_state_publisher_node,
         #rviz_node,
-        #smart_template_node,
+        smart_template_node,
+        world_pose_node,
+        #ndi_publisher,
+        #ndi_broadcaster,
     ] + controller_spawners
 
     return LaunchDescription(declared_arguments + nodes_to_start)

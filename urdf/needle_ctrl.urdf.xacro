@@ -11,18 +11,38 @@
   <xacro:include filename="$(find zaber_description)/urdf/zaber_macro.xacro"/>
   <xacro:include filename="$(find zaber_description)/urdf/zaber.ros2_control.xacro"/>
   -->
+  <!--
   <xacro:include filename="$(find galil_description)/urdf/galil.xacro"/>
   <xacro:include filename="$(find galil_description)/urdf/galil.ros2_control.xacro" />
+  -->
 
-  <xacro:ndi_sensor name="ndi" com_port="$(arg ndi_com_port)"/>
+  <!--<xacro:ndi_sensor name="ndi" com_port="$(arg ndi_com_port)"/>-->
 
   <!--
   <xacro:zaber_robot name="zaber"/> 
   <xacro:zaber_ros2_control name="zaber" prefix="" com_port="$(arg zaber_com_port)"/>
   -->
+  <!--
   <xacro:galil></xacro:galil>
-
   <xacro:galil_ros2_control></xacro:galil_ros2_control>
+  -->
+
+  <xacro:arg name="sim_level" default="2"/>
+  <xacro:arg name="robot_mode" default="default"/>
+  <xacro:arg name="needle_type" default="smartneedle"/>
+  <xacro:arg name="zframe_config" default="new"/>
+
+  <!-- smart_template URDF -->
+  <xacro:include filename="$(find smart_template_description)/urdf/smart_template.xacro"/>
+  <xacro:smart_template needle_type="$(arg needle_type)" robot_mode="$(arg robot_mode)"/>
+
+  <!-- zFrame URDF -->
+  <xacro:include filename="$(find smart_template_description)/urdf/zframe.xacro"/>
+  <xacro:zframe zframe_config="$(arg zframe_config)"/>
+
+  <!-- ros2_control URDF -->
+  <xacro:include filename="$(find smart_template_description)/urdf/smart_template.ros2_control.xacro"/>
+  <xacro:smart_template_ros2_control sim_level="$(arg sim_level)"/>
   
   <link name="world" />
   <joint name="base_joint" type="fixed">
