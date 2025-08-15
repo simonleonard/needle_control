@@ -113,42 +113,6 @@ def generate_launch_description():
         )
     )
 
-    declared_arguments.append(
-        DeclareLaunchArgument(
-            'needle_type',
-            default_value = 'default',
-            description = 'default / stylet / smartneedle'
-        )
-    )
-    declared_arguments.append(
-        DeclareLaunchArgument(
-            'zframe_config',
-            default_value = 'default',
-            description = 'default / test / new / old'
-        )
-    )
-    declared_arguments.append(
-        DeclareLaunchArgument(
-            'sim_level',
-            default_value = '1',
-            description='1 = simulation (fake), 2 = real hardware'
-        )
-    )
-    declared_arguments.append(
-        DeclareLaunchArgument(
-            'robot_mode',
-            default_value = 'default',
-            description = 'default / calibration'
-        )
-    )
-    declared_arguments.append(
-        DeclareLaunchArgument(
-            'name',
-            default_value = 'smart_template',
-            description = 'Name of the robot system'
-        )
-    )
-    
     # General arguments
     description_package = LaunchConfiguration("description_package")
     runtime_config_package = LaunchConfiguration("runtime_config_package")
@@ -165,44 +129,23 @@ def generate_launch_description():
     controller_spawner_timeout = LaunchConfiguration("controller_spawner_timeout")
     initial_joint_controller = LaunchConfiguration("initial_joint_controller")
 
-    arg_needle_type = LaunchConfiguration("needle_type")
-    arg_zframe_config = LaunchConfiguration("arg_zframe")
-    arg_sim_level = LaunchConfiguration("sim_level")
-    arg_robot_mode = LaunchConfiguration("robot_mode")
-    arg_name = LaunchConfiguration("name")
-    
-    #robot_description_content = Command(
-    #    [
-    #        PathJoinSubstitution([FindExecutable(name="xacro")]),
-    #        " ",
-    #        PathJoinSubstitution([FindPackageShare(description_package), "urdf", description_file]),
-    #        " ",
-    #        "tf_prefix:=",
-    #        tf_prefix,
-    #        " ",
-    #        "ndi_com_port:=",
-    #        ndi_com_port,
-    #        " ",
-    #        "zaber_com_port:=",
-    #        zaber_com_port,
-    #        " ",
-    #    ]
-    #)
-    robot_description_content = Command([
-        PathJoinSubstitution([FindExecutable(name="xacro")]),
-        " ",
-        PathJoinSubstitution([FindPackageShare(description_package), 'urdf', description_file]),
-        " ",
-        "name:=", LaunchConfiguration('name'),
-        " ",
-        "sim_level:=", LaunchConfiguration('sim_level'),
-        " ",
-        "robot_mode:=", LaunchConfiguration('robot_mode'),
-        " ",
-        "needle_type:=", LaunchConfiguration('needle_type'),
-        " ",
-        "zframe_config:=", LaunchConfiguration('zframe_config')
-    ])
+    robot_description_content = Command(
+        [
+            PathJoinSubstitution([FindExecutable(name="xacro")]),
+            " ",
+            PathJoinSubstitution([FindPackageShare(description_package), "urdf", description_file]),
+            " ",
+            "tf_prefix:=",
+            tf_prefix,
+            " ",
+            "ndi_com_port:=",
+            ndi_com_port,
+            " ",
+            "zaber_com_port:=",
+            zaber_com_port,
+            " ",
+        ]
+    )
     robot_description = {"robot_description": robot_description_content}
 
     initial_joint_controllers = PathJoinSubstitution(
@@ -259,49 +202,50 @@ def generate_launch_description():
         #"ndi"
     ]
     controllers_inactive = ["broyden_controller", "spacenav_controller", "velocity_controller"]
+    controllers_inactive = ["velocity_controller"]
 
     controller_spawners = [controller_spawner(controllers_active)] + [
         controller_spawner(controllers_inactive, active=False)
     ]
 
-    smart_template_node = Node(
-        package="smart_template_cpp",
-        executable="smart_template_node",
-        name="smart_template_node",
-	output="screen",
-        parameters=[robot_description]
-    )
+    #smart_template_node = Node(
+    #    package="smart_template_cpp",
+    #    executable="smart_template_node",
+    #    name="smart_template_node",
+    #    output="screen",
+    #    parameters=[robot_description]
+    #)
 
-    world_pose_node = Node(
-        package='smart_template_cpp',
-        executable='world_pose_listener',
-        name='world_pose_listener',
-        output='screen',
-    )
+    #world_pose_node = Node(
+    #    package='smart_template_cpp',
+    #    executable='world_pose_listener',
+    #    name='world_pose_listener',
+    #    output='screen',
+    #)
 
-    ndi_broadcaster = Node(
-        package='tf2_ndi',
-        executable='tf2_broadcaster',
-        name='tf2_broadcaster',
-        output='screen',
-        parameters=[{"reference_frame": "zframe"}]
-    )
+    #ndi_broadcaster = Node(
+    #    package='tf2_ndi',
+    #    executable='tf2_broadcaster',
+    #    name='tf2_broadcaster',
+    #    output='screen',
+    #    parameters=[{"reference_frame": "zframe"}]
+    #)
     
-    ndi_publisher = Node(
-        package='tf2_ndi',
-        executable='point_publisher',
-        name='point_publisher',
-        output='screen',
-        parameters=[{"reference_frame": "zframe"},
-                    {"tracked_frame": "needle"}]
-    )
+    #ndi_publisher = Node(
+    #    package='tf2_ndi',
+    #    executable='point_publisher',
+    #    name='point_publisher',
+    #    output='screen',
+    #    parameters=[{"reference_frame": "zframe"},
+    #                {"tracked_frame": "needle"}]
+    #)
     
     nodes_to_start = [
         control_node,        
         robot_state_publisher_node,
         #rviz_node,
-        smart_template_node,
-        world_pose_node,
+        #smart_template_node,
+        #world_pose_node,
         #ndi_publisher,
         #ndi_broadcaster,
     ] + controller_spawners

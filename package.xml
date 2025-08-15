@@ -9,10 +9,6 @@
 
   <buildtool_depend>ament_cmake</buildtool_depend>
 
-  <depend>zaber_robot_driver</depend>
-  <depend>aurora_description</depend>
-  <depend>broyden_needle_controller</depend>
-  <depend>spacenav_teleop_needle_controller</depend>
   <depend>rclcpp</depend>
   <depend>moveit_msgs</depend>
 
